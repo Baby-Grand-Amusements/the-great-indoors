@@ -6,7 +6,9 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('dist/index.html', 'utf8');
 assert.deepEqual(fs.readdirSync('dist'), ['index.html'], 'Only the game belongs in the Pages artifact');
-assert.ok(html.includes(fs.readFileSync('vendor/Phaser-LICENSE.md', 'utf8')));
+for (const path of ['NOTICE.md', 'LICENSE', 'vendor/Phaser-LICENSE.md']) {
+  assert.ok(html.includes(fs.readFileSync(path, 'utf8')), 'Missing notice: ' + path);
+}
 assert.doesNotMatch(html, /\/\*(?:LIB|GAME|MEDIA)\*\/|<script\s+src=|<link\s+rel="stylesheet"/i);
 
 const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi), m => m[1]);
@@ -24,4 +26,4 @@ for (const [name, data] of Object.entries(files)) {
   const original = fs.readFileSync(audio ? 'audio/score.wav' : 'art/' + name + '.png');
   assert.ok(original.length > 0 && bytes.equals(original), 'Bad embedded asset: ' + name);
 }
-console.log('Checked Phaser, game scripts and all ten media assets in dist/index.html.');
+console.log('Checked license notices, Phaser, game scripts and all ten media assets in dist/index.html.');

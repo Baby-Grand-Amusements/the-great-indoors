@@ -13,6 +13,7 @@ files.music = embed('audio/score.wav', 'audio/wav');
 
 const phaser = '/*' + read('vendor/Phaser-LICENSE.md') + '*/\n' + read('vendor/phaser.min.js');
 const html = read('src/index.html')
+  .replace('<!-- NOTICES -->', () => '<!--\n' + read('NOTICE.md') + '\n' + read('LICENSE') + '-->')
   .replace('/*LIB*/', () => phaser.replace(/<\/script/ig, '<\\/script'))
   .replace('/*MEDIA*/', () => JSON.stringify(files))
   .replace('/*GAME*/', () => read('src/visitors.js') + '\n' + read('src/game.js'));

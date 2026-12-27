@@ -1,8 +1,8 @@
 {
   "name": "the-great-indoors",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "A surreal browser fishing adventure in Granddad’s house, built with Phaser 3.",
   "repository": "github:dills122/the-great-indoors",
   "homepage": "https://dills122.github.io/the-great-indoors/",

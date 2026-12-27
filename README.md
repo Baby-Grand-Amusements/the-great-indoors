@@ -1,6 +1,6 @@
 # The Great Indoors
 
-**[Play in your browser](https://dills122.github.io/the-great-indoors/)** · [Pages deployment](https://github.com/dills122/the-great-indoors/actions/workflows/pages.yml)
+**[Play in your browser](https://dills122.github.io/the-great-indoors/)** · [Download for offline play](https://github.com/dills122/the-great-indoors/releases/latest/download/the-great-indoors.html) · [Pages deployment](https://github.com/dills122/the-great-indoors/actions/workflows/pages.yml)
 
 Granddad hands you a fishing rod and points at the wallpaper. He’s been fishing in the house for 37 years. He’s still waiting for somebody to explain the television.
 
@@ -31,7 +31,11 @@ On a phone, turn the screen sideways. The game runs in your browser and the firs
 
 **Gentle fishing** gives you more time to react and keeps hooked fish on the line. If your browser allows local storage, it remembers your progress and settings on that device. A local copy may have a separate save from the hosted game.
 
-## Build and play offline
+## Play offline
+
+Download [the-great-indoors.html](https://github.com/dills122/the-great-indoors/releases/latest/download/the-great-indoors.html) and open it in your browser. The file includes the entire game, artwork and music. No installation or internet connection is needed after downloading.
+
+## Build from source
 
 Use Node.js 22 and npm. Phaser is bundled with the project, so the game needs no API keys, external services or package downloads.
 
@@ -47,12 +51,14 @@ Open `dist/index.html` directly in a modern browser. You can copy that file to a
 - [src/index.html](src/index.html) contains the page template, controls and styles.
 - [src/game.js](src/game.js) handles fishing, room interactions, audio and saved progress.
 - [src/visitors.js](src/visitors.js) brings the house guests and other oddities to life.
-- [build.cjs](build.cjs) embeds the scripts, artwork and soundtrack in one HTML file. [check.cjs](check.cjs) checks the assembled scripts, media and Phaser notice.
+- [build.cjs](build.cjs) embeds the scripts, artwork and soundtrack in one HTML file. [check.cjs](check.cjs) checks the assembled scripts, media and license notices.
 
 [GitHub Actions](.github/workflows/pages.yml) checks pull requests to `main`. Pushes to `main` and manual runs on that branch also deploy the contents of `dist/` to GitHub Pages.
 
-## Credits
+## License and credits
 
-Built with [Phaser 3.90.0](https://phaser.io/). The [Phaser MIT license](vendor/Phaser-LICENSE.md) applies to the bundled engine. The game’s own code, artwork, music, story and characters are separate from that license.
+The [MIT license](LICENSE) covers the original game code and build tools. The artwork, character designs, screenshots, music, story and dialogue are excluded. See [NOTICE.md](NOTICE.md) for details. The same terms apply to the standalone HTML.
+
+Built with [Phaser 3.90.0](https://phaser.io/). The [Phaser MIT license](vendor/Phaser-LICENSE.md) applies to the bundled engine.
 
 The illustrations were made with OpenAI image generation. The original instrumental score was made with OpenAI Sound. The game creates sound effects with the Web Audio API.
