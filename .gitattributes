@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.wav binary
+vendor/* -text linguist-vendored
+vendor/Phaser-LICENSE.md whitespace=cr-at-eol
