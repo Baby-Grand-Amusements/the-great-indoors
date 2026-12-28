@@ -31,13 +31,15 @@ On a phone, turn the screen sideways. The game runs in your browser and the firs
 
 **Gentle fishing** gives you more time to react and keeps hooked fish on the line. If your browser allows local storage, it remembers your progress and settings on that device. A local copy may have a separate save from the hosted game.
 
+**Longest fish** is a page in the journal, also one tap from every catch. Everyone who fishes on that device can put their name there. Names and lengths stay in your browser. Starting a new game doesn’t clear them.
+
 ## Play offline
 
 Download [the-great-indoors.html](https://github.com/dills122/the-great-indoors/releases/latest/download/the-great-indoors.html) and open it in your browser. The file includes the entire game, artwork and music. No installation or internet connection is needed after downloading.
 
 ## Build from source
 
-Use Node.js 22 and npm. Phaser is bundled with the project, so the game needs no API keys, external services or package downloads.
+Use Node.js 22 and npm. Phaser and Scorecade are bundled with the project, so the game needs no API keys, external services or package downloads.
 
 ```sh
 npm ci --ignore-scripts
@@ -59,6 +61,6 @@ Open `dist/index.html` directly in a modern browser. You can copy that file to a
 
 The [MIT license](LICENSE) covers the original game code and build tools. The artwork, character designs, screenshots, music, story and dialogue are excluded. See [NOTICE.md](NOTICE.md) for details. The same terms apply to the standalone HTML.
 
-Built with [Phaser 3.90.0](https://phaser.io/). The [Phaser MIT license](vendor/Phaser-LICENSE.md) applies to the bundled engine.
+Built with [Phaser 3.90.0](https://phaser.io/). The [Phaser MIT license](vendor/Phaser-LICENSE.md) applies to the bundled engine. The board of longest fish uses [Scorecade](https://www.npmjs.com/package/scorecade), under its [own MIT license](vendor/Scorecade-LICENSE.md).
 
 The illustrations were made with OpenAI image generation. The original instrumental score was made with OpenAI Sound. The game creates sound effects with the Web Audio API.

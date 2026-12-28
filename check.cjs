@@ -6,16 +6,17 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('dist/index.html', 'utf8');
 assert.deepEqual(fs.readdirSync('dist'), ['index.html'], 'Only the game belongs in the Pages artifact');
-for (const path of ['NOTICE.md', 'LICENSE', 'vendor/Phaser-LICENSE.md']) {
+for (const path of ['NOTICE.md', 'LICENSE', 'vendor/Phaser-LICENSE.md', 'vendor/Scorecade-LICENSE.md']) {
   assert.ok(html.includes(fs.readFileSync(path, 'utf8')), 'Missing notice: ' + path);
 }
-assert.doesNotMatch(html, /\/\*(?:LIB|GAME|MEDIA)\*\/|<script\s+src=|<link\s+rel="stylesheet"/i);
+assert.doesNotMatch(html, /\/\*(?:LIB|SCORES|GAME|MEDIA)\*\/|<script\s+src=|<link\s+rel="stylesheet"/i);
 
 const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi), m => m[1]);
-assert.equal(scripts.length, 3);
+assert.equal(scripts.length, 4);
 for (const source of scripts) new vm.Script(source);
-assert.ok(scripts[2].includes(fs.readFileSync('src/visitors.js', 'utf8')));
-assert.ok(scripts[2].includes(fs.readFileSync('src/game.js', 'utf8')));
+assert.ok(scripts[2].includes(fs.readFileSync('vendor/scorecade.js', 'utf8')));
+assert.ok(scripts[3].includes(fs.readFileSync('src/visitors.js', 'utf8')));
+assert.ok(scripts[3].includes(fs.readFileSync('src/game.js', 'utf8')));
 const files = JSON.parse(scripts[1].slice('const files='.length, -1));
 assert.equal(Object.keys(files).length, 10);
 for (const [name, data] of Object.entries(files)) {
@@ -26,4 +27,4 @@ for (const [name, data] of Object.entries(files)) {
   const original = fs.readFileSync(audio ? 'audio/score.wav' : 'art/' + name + '.png');
   assert.ok(original.length > 0 && bytes.equals(original), 'Bad embedded asset: ' + name);
 }
-console.log('Checked license notices, Phaser, game scripts and all ten media assets in dist/index.html.');
+console.log('Checked license notices, Phaser, Scorecade, game scripts and all ten media assets in dist/index.html.');

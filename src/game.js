@@ -49,6 +49,21 @@ const pic=(i,style='')=>'<img class="specimen '+style+'" alt="" src="'+clips[i]+
 let mode='title',pane='',clock=0,life=0,room=0,ctx,flash=0,msgLeft=0,holding=false,activePointer=null,spots=[],particles=[],fight={},hover='',endPage=0,endingTime=0;
 const total=()=>save.count.filter(Boolean).length;
 function persist(){save.room=room;write(key,save)}
+// Every catch goes on the board of longest fish. The game does without it if it can't start.
+let scores,run,measured;
+try{scores=Scorecade.createScores({game:'dills122-great-indoors',boards:{longest:{name:'Longest fish',format:'count',unit:'cm',best:max(0,...save.best)}},text:{askName:'A fine catch! Want it on the board?',rankToday:'You’re #{rank} today.',newBest:'Your longest yet!',kept:'This fish stays off the board.',empty:'No names here yet.',score:'Length'}})}catch{}
+function measure(id,length){
+ // Only about twenty catches can wait for a name. Until there is one, a shorter fish doesn't push out a longer one.
+ if(scores?.latest?.status==='needs-name'&&length<=measured.length)return;
+ measured={id,length};run?.finish({longest:length})
+}
+const recordsButton=()=>scores?blue('Longest fish','records'):'';
+function records(){
+ const m=scores.latest&&measured,best=scores.best('longest');
+ sheet('records','Granddad’s field notes','Longest fish','<div class="records"><div><div class="measured">'+(m?pic(m.id)+'<b>'+species[m.id]+'<br>'+m.length+' cm</b>':'<p>Every fish you land gets measured, nose to tail.'+(best?' The longest so far: <b>'+best+' cm</b>.':'')+'</p>')+'</div><score-entry></score-entry></div><score-board period="all" rows="5"></score-board></div>',row(btn('Journal','book'),red('Back to fishing','close')),true,true)
+}
+// The name form lets go of the keyboard when it closes. Give it to the way out, unless a press on the page did it.
+$('overlay').addEventListener('focusout',e=>{if(pane==='records'&&!e.relatedTarget&&document.activeElement===document.body&&!$('overlay').matches(':active'))$('overlay').querySelector('.red')?.focus()});
 function sheet(k,label,h,body,buttons='',closable=true,wide=false){
  pane=k;holding=false;activePointer=null;
  $('overlay').hidden=false;$('hud').inert=true;
@@ -92,7 +107,7 @@ function start(){
 }
 function journal(){
  const entries=species.map((n,i)=>btn(pic(i,save.count[i]?'':'locked')+(save.count[i]?n:'Unknown catch')+'<small>'+names[i%3]+'</small>','entry'+i,'entry')).join('');
- sheet('book','Granddad’s field notes','Fishing journal  '+total()+' / 6','<div class="ledger">'+entries+'</div>',row(blue('Guest book '+guestTotal()+'/9','guests'),btn(total()===6&&save.step===8?'A new note!':'Read the clues','log'),save.step===8?red('See the ending','ending'):red('Back to fishing','close')),true,true)
+ sheet('book','Granddad’s field notes','Fishing journal  '+total()+' / 6','<div class="ledger">'+entries+'</div>',row(blue('Guest book '+guestTotal()+'/9','guests'),recordsButton(),btn(total()===6&&save.step===8?'A new note!':'Read the clues','log'),save.step===8?red('See the ending','ending'):red('Back to fishing','close')),true,true)
 }
 function logbook(){
  const lines=['Granddad has fished in this house for 37 years. He says the Wallflower likes bread.','Behind the flowers, the sea. Someone has painted a lighthouse underneath. Lift the corner.','The little harbor is Bellwater, where Granddad grew up. Find the matching tiles in the kitchen.','The painted boats move whenever I blink. A porcelain fish stops at every seam.','One tiny boat made it to shore. There’s something silver inside.','The spoon from the boat has our initials on it. Turn the top dial in the den until you find the parlor.','The TV is showing our parlor underwater. Try fishing with the spoon.','A second line has appeared. Someone at the other end is waiting for a bite.','Bellwater is still out there. I met Granddad on the other end of the line, years before I was born.'];
@@ -140,6 +155,7 @@ document.addEventListener('click',e=>{
  case 'bait':tackle();break;
  case 'log':logbook();break;
  case 'book':journal();break;
+ case 'records':records();break;
  case 'close':close();break;
  case 'cancel':sheet('cancel','Take a break','Bring in your line?','<p>You can cast again right away.</p>',row(btn('Keep fishing','close'),red('Leave this cast','back')));break;
  case 'back':go(room);break;
@@ -238,7 +254,7 @@ function act(k){
  }
 }
 function cast(){
- arrival=null;dream=null;scheduledCast=.55+random()*1.55;
+ run=scores?.start();arrival=null;dream=null;scheduledCast=.55+random()*1.55;
  let id=save.bait[room];holding=false;mode='cast';life=0;odd=0;say('');fight={id,xy:target(),wait:1.95+random()*.75,stage:0,progress:0,tension:0,phase:'rest',remaining:0,click:0,hook:0,streak:0,reel:0,elapsed:0,perfect:true};
  renderUI();tone(180,510,.22,.12,'triangle');rustle(2800,.25);task('Casting…')
 }
@@ -264,13 +280,13 @@ function caught(){
  if(i===1&&save.step===3)save.step=4;
  if(i===2&&save.step===6){save.step=7;second=0}
  persist();mode='land';life=0;holding=false;ring();burst(760,308,40);task('Landed!','reel');
- fight.length=length;fight.first=first;
+ fight.length=length;fight.first=first;measure(i,length);
 }
 function reward(){
  const {id:i,length,perfect,first}=fight;
  go(room);
  let line=['A corner of paper peels away. There’s a light on behind it.','The tile rings like a dinner plate. Something glints in the little boat.','You lift the fish out. Another line drops from the ceiling. It has its own float.','The lamp looks terribly undressed.','The kettle sneezes. Five identical ponies wave from the spout.','For a second, every star outside goes dark.'][i];
- sheet('catch',length+' cm  ·  '+(perfect?'Perfect catch':'Landed')+'  ·  '+total()+' of 6',species[i],pic(i,'big')+'<p>'+(first?line:notes[i])+'</p>',row(btn('Journal','book'),red(first&&i<3?['Look closer','Check the harbor','Follow the line'][i]:'Keep fishing','close')),false)
+ sheet('catch',length+' cm  ·  '+(perfect?'Perfect catch':'Landed')+'  ·  '+total()+' of 6',species[i],pic(i,'big')+'<p>'+(first?line:notes[i])+'</p>',row(btn('Journal','book'),recordsButton(),red(first&&i<3?['Look closer','Check the harbor','Follow the line'][i]:'Keep fishing','close')),false)
 }
 function fishing(dt){
  const f=fight;

@@ -16,6 +16,7 @@ const html = read('src/index.html')
   .replace('<!-- NOTICES -->', () => '<!--\n' + read('NOTICE.md') + '\n' + read('LICENSE') + '-->')
   .replace('/*LIB*/', () => phaser.replace(/<\/script/ig, '<\\/script'))
   .replace('/*MEDIA*/', () => JSON.stringify(files))
+  .replace('/*SCORES*/', () => '/*' + read('vendor/Scorecade-LICENSE.md') + '*/\n' + read('vendor/scorecade.js'))
   .replace('/*GAME*/', () => read('src/visitors.js') + '\n' + read('src/game.js'));
 
 fs.mkdirSync('dist', { recursive: true });
