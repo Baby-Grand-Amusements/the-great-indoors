@@ -13,3 +13,7 @@ The illustrations were made with OpenAI image generation. The original instrumen
 ## Phaser
 
 Phaser 3.90.0 is distributed under its [own MIT license](vendor/Phaser-LICENSE.md). The standalone HTML includes that notice alongside the engine.
+
+## Scorecade
+
+Scorecade 0.1.0-beta.5, which keeps the board of longest fish, is distributed under its [own MIT license](vendor/Scorecade-LICENSE.md). The standalone HTML includes that notice alongside it.
