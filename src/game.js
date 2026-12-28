@@ -52,11 +52,7 @@ function persist(){save.room=room;write(key,save)}
 // Every catch goes on the board of longest fish. The game does without it if it can't start.
 let scores,run,measured;
 try{scores=Scorecade.createScores({game:'dills122-great-indoors',boards:{longest:{name:'Longest fish',format:'count',unit:'cm',best:max(0,...save.best)}},text:{askName:'A fine catch! Want it on the board?',rankToday:'You’re #{rank} today.',newBest:'Your longest yet!',kept:'This fish stays off the board.',empty:'No names here yet.',score:'Length'}})}catch{}
-function measure(id,length){
- // Only about twenty catches can wait for a name. Until there is one, a shorter fish doesn't push out a longer one.
- if(scores?.latest?.status==='needs-name'&&length<=measured.length)return;
- measured={id,length};run?.finish({longest:length})
-}
+function measure(id,length){measured={id,length};run?.finish({longest:length})}
 const recordsButton=()=>scores?blue('Longest fish','records'):'';
 function records(){
  const m=scores.latest&&measured,best=scores.best('longest');
