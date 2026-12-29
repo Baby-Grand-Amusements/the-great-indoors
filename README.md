@@ -31,7 +31,14 @@ On a phone, turn the screen sideways. The game runs in your browser and the firs
 
 **Gentle fishing** gives you more time to react and keeps hooked fish on the line. If your browser allows local storage, it remembers your progress and settings on that device. A local copy may have a separate save from the hosted game.
 
-**Longest fish** is a page in the journal, also one tap from every catch. Everyone who fishes on that device can put their name there. Names and lengths stay in your browser. Starting a new game doesn’t clear them.
+**Longest fish** is a page in the journal, also one tap from every catch. It’s a public scoreboard for today, this week and all time. Starting a new game doesn’t clear it.
+
+- **A name is optional.** Choose **Skip** and your catch stays off the board.
+- **Everyone can see your name and your longest fish**, so don’t use your full name. **Change name** also lets you remove all your scores.
+- **One name works in every game** on this site that shares these scoreboards.
+- **The game plays the same without a connection.** A catch that started online and couldn’t be posted is sent the next time you open the game, if that is within a day.
+
+The game contacts `scores.shwimp.dev` when it shows a scoreboard, starts a cast or posts a score. If you choose a name, the service stores that name, your longest fish, and your catches from the last 7 days. It also keeps a scrambled fingerprint of your network and browser type for 30 days, to limit spam and to recognize you if you clear your browser. It never stores your network address.
 
 ## Play offline
 
@@ -39,7 +46,7 @@ Download [the-great-indoors.html](https://github.com/dills122/the-great-indoors/
 
 ## Build from source
 
-Use Node.js 22 and npm. Phaser and Scorecade are bundled with the project, so the game needs no API keys, external services or package downloads.
+Use Node.js 22 and npm. Phaser and Scorecade are bundled with the project, so the game needs no API keys or package downloads. Only the public scoreboard needs a connection.
 
 ```sh
 npm ci --ignore-scripts
