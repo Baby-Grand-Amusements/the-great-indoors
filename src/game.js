@@ -51,12 +51,12 @@ const total=()=>save.count.filter(Boolean).length;
 function persist(){save.room=room;write(key,save)}
 // Every catch goes on the board of longest fish. The game does without it if it can't start.
 let scores,run,measured;
-try{scores=Scorecade.createScores({game:'dills122-great-indoors',boards:{longest:{name:'Longest fish',format:'count',unit:'cm',best:max(0,...save.best)}},text:{askName:'A fine catch! Want it on the board?',rankToday:'You’re #{rank} today.',newBest:'Your longest yet!',kept:'This fish stays off the board.',empty:'No names here yet.',score:'Length'}})}catch{}
+try{scores=Scorecade.createScores({game:'dills122-great-indoors',url:'https://scores.shwimp.dev',savedAs:'shwimp-scores:v1',boards:{longest:{name:'Longest fish',format:'count',unit:'cm',best:max(0,...save.best)}},text:{askName:'A fine catch! Want it on the board?',rankToday:'You’re #{rank} today.',newBest:'Your longest yet!',kept:'This fish stays off the board.',empty:'No names here yet.',score:'Length'}})}catch{}
 function measure(id,length){measured={id,length};run?.finish({longest:length})}
 const recordsButton=()=>scores?blue('Longest fish','records'):'';
 function records(){
  const m=scores.latest&&measured,best=scores.best('longest');
- sheet('records','Granddad’s field notes','Longest fish','<div class="records"><div><div class="measured">'+(m?pic(m.id)+'<b>'+species[m.id]+'<br>'+m.length+' cm</b>':'<p>Every fish you land gets measured, nose to tail.'+(best?' The longest so far: <b>'+best+' cm</b>.':'')+'</p>')+'</div><score-entry></score-entry></div><score-board period="all" rows="5"></score-board></div>',row(btn('Journal','book'),red('Back to fishing','close')),true,true)
+ sheet('records','Granddad’s field notes','Longest fish','<div class="records"><div><div class="measured">'+(m?pic(m.id)+'<b>'+species[m.id]+'<br>'+m.length+' cm</b>':'<p>Every fish you land gets measured, nose to tail.'+(best?' The longest so far: <b>'+best+' cm</b>.':'')+'</p>')+'</div><score-entry compact></score-entry></div><score-board period="all" rows="5"></score-board></div>',row(btn('Journal','book'),red('Back to fishing','close')),true,true)
 }
 // The name form lets go of the keyboard when it closes. Give it to the way out, unless a press on the page did it.
 $('overlay').addEventListener('focusout',e=>{if(pane==='records'&&!e.relatedTarget&&document.activeElement===document.body&&!$('overlay').matches(':active'))$('overlay').querySelector('.red')?.focus()});
