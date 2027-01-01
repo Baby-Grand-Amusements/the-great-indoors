@@ -1,10 +1,10 @@
 # The Great Indoors
 
-**[Play in your browser](https://dills122.github.io/the-great-indoors/)** · [Download for offline play](https://github.com/dills122/the-great-indoors/releases/latest/download/the-great-indoors.html) · [Pages deployment](https://github.com/dills122/the-great-indoors/actions/workflows/pages.yml)
+**[Play in your browser](https://baby-grand-amusements.github.io/the-great-indoors/)** · [Download for offline play](https://github.com/dills122/the-great-indoors/releases/latest/download/the-great-indoors.html) · [Pages deployment](https://github.com/dills122/the-great-indoors/actions/workflows/pages.yml)
 
 Granddad hands you a fishing rod and points at the wallpaper. He’s been fishing in the house for 37 years. He’s still waiting for somebody to explain the television.
 
-[![A flower-patterned goldfish pulls at the wallpaper while a many-footed sock walks past Granddad’s chair](docs/parlor.jpg)](https://dills122.github.io/the-great-indoors/)
+[![A flower-patterned goldfish pulls at the wallpaper while a many-footed sock walks past Granddad’s chair](docs/parlor.jpg)](https://baby-grand-amusements.github.io/the-great-indoors/)
 
 Follow a lighthouse through three rooms in this illustrated fishing mystery. Catch six species, find unusual bait and meet nine visitors who may or may not live here. You can follow the main story first and come back for the hidden catches later.
 
